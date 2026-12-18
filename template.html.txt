@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{NAME}} {{TITLE}} | {{COMPANY}}</title>
+<meta name="description" content="{{COMPANY}} {{NAME}} {{TITLE}} 모바일 전자명함">
+<style>
+  :root{--bg:{{BG}};--card:{{CARD}};--ink:{{INK}};--accent:{{ACCENT}};--gold:{{GOLD}};--muted:{{MUTED}}}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:"Apple SD Gothic Neo","Malgun Gothic",sans-serif;min-height:100vh;display:flex;justify-content:center;padding:20px 14px 40px}
+  .wrap{width:100%;max-width:430px}
+  .card{background:var(--card);border-radius:22px;padding:30px 26px 26px;box-shadow:0 18px 44px rgba(0,0,0,.28)}
+  .top{display:flex;justify-content:space-between;align-items:center;font-size:11px;letter-spacing:.18em;color:var(--accent);font-weight:700}
+  .company{margin-top:26px;font-size:14px;color:var(--muted)}
+  h1{font-size:44px;font-weight:800;letter-spacing:.04em;margin:4px 0 6px}
+  .title{font-size:15px;font-weight:700;color:var(--accent)}
+  .title span{color:var(--muted);font-weight:400}
+  .rule{height:3px;background:var(--gold);border-radius:2px;margin:20px 0}
+  .slogan{font-size:19px;line-height:1.55;font-weight:600;word-break:keep-all}
+  .sub{margin-top:10px;font-size:13.5px;line-height:1.6;color:var(--muted);word-break:keep-all}
+  .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:24px 0 6px}
+  .btn{display:block;text-align:center;padding:14px 8px;border-radius:13px;font-size:15px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
+  .btn-main{background:var(--bg);color:#fff}
+  .btn-sub{background:transparent;color:var(--ink);border:1.5px solid var(--gold)}
+  h2{font-size:11px;letter-spacing:.2em;color:var(--accent);margin:26px 0 10px}
+  .row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 2px;border-bottom:1px solid rgba(0,0,0,.08);text-decoration:none;color:var(--ink)}
+  .row .label{font-size:13px;color:var(--muted);flex:0 0 74px}
+  .row .value{font-size:15.5px;font-weight:600;text-align:right;word-break:break-all}
+  .row .arrow{color:var(--gold);font-weight:800}
+  .addr{padding:13px 2px;font-size:14px;line-height:1.6;word-break:keep-all}
+  .addr .label{display:block;font-size:13px;color:var(--muted);margin-bottom:3px}
+  .focus{background:var(--bg);color:#fff;border-radius:14px;padding:16px 18px;margin-top:22px}
+  .focus .label{font-size:10.5px;letter-spacing:.2em;color:var(--gold);font-weight:700}
+  .focus p{margin-top:6px;font-size:14.5px;line-height:1.65;word-break:keep-all}
+  .foot{text-align:center;margin-top:20px;font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <div class="top"><span>{{COMPANY_EN}}</span><span>DIGITAL BUSINESS CARD</span></div>
+    <p class="company">{{COMPANY}}</p>
+    <h1>{{NAME}}</h1>
+    <p class="title">{{TITLE}} <span>| {{TITLE_EN}}</span></p>
+    <div class="rule"></div>
+    <p class="slogan">{{SLOGAN}}</p>
+    <p class="sub">{{SUB}}</p>
+    <div class="actions">
+      <a class="btn btn-main" href="tel:{{PHONE_RAW}}">전화하기</a>
+      <a class="btn btn-sub" href="sms:{{PHONE_RAW}}">문자 보내기</a>
+      <button class="btn btn-sub" id="saveBtn" type="button">연락처 저장</button>
+      <button class="btn btn-sub" id="shareBtn" type="button">명함 공유</button>
+    </div>
+    <h2>CONTACT</h2>
+    {{CONTACT_ROWS}}
+    {{ADDRESS_BLOCK}}
+    <div class="focus"><span class="label">BUSINESS</span><p>{{BUSINESS}}</p></div>
+  </div>
+  <p class="foot">{{COMPANY}} · {{NAME}}</p>
+</div>
+<script>
+const VCARD = `{{VCARD}}`;
+document.getElementById('saveBtn').addEventListener('click', () => {
+  const blob = new Blob([VCARD], {type:'text/vcard;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = '{{NAME}}.vcf';
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+document.getElementById('shareBtn').addEventListener('click', async () => {
+  const data = {title: document.title, url: location.href};
+  if (navigator.share) { try { await navigator.share(data); } catch(e){} }
+  else { await navigator.clipboard.writeText(location.href); alert('링크가 복사됐어요.'); }
+});
+</script>
+</body>
+</html>
