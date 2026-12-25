@@ -48,21 +48,21 @@ h1{font-size:clamp(28px,8vw,38px);line-height:1.25;letter-spacing:-.045em;margin
 button{font:inherit}
 @media(min-width:520px){body{padding-top:34px}.hero-image{height:230px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.action:active{transform:none}}
+.hero{min-height:205px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:28px 20px;background:var(--forest);text-align:center}
+.front-mark{display:flex;flex-direction:column;align-items:center;gap:5px;color:var(--cream)}
+.front-ko{font-family:"Batang","AppleMyungjo",serif;font-size:55px;line-height:1.15;font-weight:700;letter-spacing:-.09em}
+.front-en{font-family:Georgia,serif;font-size:13px;letter-spacing:.23em}
+.front-caption{font-size:11px;letter-spacing:.04em;color:#d5dfce;margin:22px 0 0}
+.profile{background:#fff;color:var(--forest)}
+.brand-note{background:#f3f5ee}
 </style>
 </head>
 <body>
 <main class="shell">
   <article class="card">
     <header class="hero">
-      <div class="brandline"><span class="brandmark">DAGYEOK</span><span class="tag">TEA &amp; LIFE</span></div>
-      <div class="hero-image">
-        <img src="https://onleaf-store-concept-1016.ttubu.chatgpt.site/assets/table-cereal.webp" alt="다격 말차꾸덕 제품과 말차를 담은 브랜드 이미지" onerror="this.style.display='none'">
-      </div>
-      <div class="hero-copy">
-        <div class="eyebrow">TEA, IN EVERYDAY LIFE</div>
-        <h1>차를 일상에.<br>취향을 새롭게.</h1>
-        <p class="slogan">한 잔의 차를 넘어, 한 입의 즐거움으로.<br>다격이 제안하는 새로운 말차의 일상.</p>
-      </div>
+      <div class="front-mark"><span class="front-ko">다격</span><span class="front-en">DAGYEOK</span></div>
+      <p class="front-caption">차를 일상에. 취향을 새롭게.</p>
     </header>
     <section class="profile">
       <div class="name-row"><div class="name">조승하</div><div class="role">다격 대표 · CEO</div></div>
